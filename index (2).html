@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZOVA BLOOM - تحت الإنشاء</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(135deg, #fdfcfb, #f7ede2);
+      color: #5e5c5a;
+      font-family: 'Cairo', sans-serif;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      text-align: center;
+      padding: 15px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* خلفية متحركة خفيفة */
+    body::before {
+      content: "";
+      position: absolute;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255,182,193,0.15) 20%, transparent 70%),
+                  radial-gradient(circle, rgba(173,216,230,0.15) 20%, transparent 70%);
+      animation: moveBackground 12s linear infinite;
+    }
+    @keyframes moveBackground {
+      0% { transform: translate(0, 0); }
+      50% { transform: translate(-20px, -20px); }
+      100% { transform: translate(0, 0); }
+    }
+
+    .container {
+      background: #ffffffdd;
+      border: 1px solid #d8d5cf;
+      border-radius: 20px;
+      padding: 35px 25px;
+      width: 100%;
+      max-width: 520px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+      animation: fadeIn 1.2s ease-in-out;
+      position: relative;
+      z-index: 2;
+    }
+
+    .logo img {
+      max-width: 65%;
+      height: auto;
+      filter: drop-shadow(0 3px 6px rgba(0,0,0,0.1));
+    }
+
+    .construction-text {
+      margin: 20px 0;
+      font-size: 1.8rem;
+      color: #b37b6e;
+      font-weight: 700;
+      animation: pulse 2s infinite;
+    }
+
+    .coming-soon {
+      font-size: 1.15rem;
+      margin-bottom: 25px;
+      color: #5e5c5a;
+    }
+
+    /* عداد */
+    .countdown {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin: 25px 0;
+      flex-wrap: wrap;
+    }
+
+    .time-box {
+      background: linear-gradient(145deg, #f6d9d1, #eec4b9);
+      width: 95px;
+      height: 95px;
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 6px 18px rgba(179, 123, 110, 0.25);
+      transition: transform 0.3s ease;
+      opacity: 0;
+      animation: fadeInUp 1s forwards;
+    }
+
+    .time-box:nth-child(1) { animation-delay: 0.2s; }
+    .time-box:nth-child(2) { animation-delay: 0.4s; }
+    .time-box:nth-child(3) { animation-delay: 0.6s; }
+    .time-box:nth-child(4) { animation-delay: 0.8s; }
+
+    .time-box:hover {
+      transform: translateY(-8px) scale(1.08);
+    }
+
+    .number {
+      font-size: 2.1rem;
+      font-weight: 700;
+      color: #7b3f31;
+      text-shadow: 0 3px 8px rgba(123, 63, 49, 0.4);
+      animation: bounce 1s infinite;
+    }
+
+    .label {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #fff;
+      letter-spacing: 1px;
+      margin-top: 4px;
+    }
+
+    /* Social */
+    .social-icons {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin: 25px 0;
+      flex-wrap: wrap;
+    }
+    .social-icons a {
+      color: #fff;
+      background: #b37b6e;
+      width: 45px;
+      height: 45px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border-radius: 50%;
+      font-size: 1.4rem;
+      transition: all 0.3s ease;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    }
+    .social-icons a:hover {
+      background: #9a655c;
+      transform: translateY(-4px);
+    }
+
+    .contact-info {
+      font-size: 1rem;
+      color: #5e5c5a;
+      margin-top: 10px;
+      word-break: break-word;
+    }
+
+    .contact-info a {
+      color: #b37b6e;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .contact-info a:hover {
+      text-decoration: underline;
+    }
+
+    /* زر واتساب */
+    .whatsapp-btn {
+      margin-top: 15px;
+      display: inline-block;
+      padding: 10px 20px;
+      background: #25D366;
+      color: #fff;
+      border-radius: 30px;
+      font-weight: bold;
+      text-decoration: none;
+      transition: background 0.3s ease;
+    }
+    .whatsapp-btn:hover {
+      background: #1ebc57;
+    }
+
+    .copyright {
+      margin-top: 20px;
+      font-size: 0.85rem;
+      color: #7d7a76;
+      z-index: 2;
+      position: relative;
+    }
+
+    /* Animations */
+    @keyframes fadeIn { from {opacity: 0; transform: translateY(20px);} to {opacity: 1; transform: translateY(0);} }
+    @keyframes pulse { 0%,100% { transform: scale(1);} 50% { transform: scale(1.05);} }
+    @keyframes bounce { 0%,100% { transform: translateY(0);} 50% { transform: translateY(-6px);} }
+    @keyframes fadeInUp { from { opacity: 0; transform: translateY(25px);} to { opacity: 1; transform: translateY(0);} }
+
+    @media (max-width: 480px) {
+      .construction-text { font-size: 1.5rem; }
+      .coming-soon { font-size: 1rem; }
+      .time-box { width: 80px; height: 80px; }
+      .number { font-size: 1.7rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="logo">
+      <img src="logo.png" alt="ZOVA BLOOM Logo">
+    </div>
+
+    <div class="construction-text">
+      <i class="fas fa-seedling"></i> الصفحة تحت الإنشاء <i class="fas fa-seedling"></i>
+    </div>
+
+    <div class="coming-soon">
+      نعمل على شيء جميل وساحر قريباً!
+    </div>
+
+    <!-- عداد -->
+    <div class="countdown" id="countdown">
+      <div class="time-box"><span class="number" id="days">0</span><span class="label">يوم</span></div>
+      <div class="time-box"><span class="number" id="hours">0</span><span class="label">ساعة</span></div>
+      <div class="time-box"><span class="number" id="minutes">0</span><span class="label">دقيقة</span></div>
+      <div class="time-box"><span class="number" id="seconds">0</span><span class="label">ثانية</span></div>
+    </div>
+
+    <div class="social-icons">
+      <a href="https://www.instagram.com/zovabloom?igsh=ZXkzazVxZmE0Zjdq"><i class="fab fa-instagram"></i></a>
+      <a href="https://www.tiktok.com/@zovabloom?_t=ZS-8zWo3vL3hto&_r=1"><i class="fab fa-tiktok"></i></a>
+      <a href="https://www.facebook.com/profile.php?id=61580225194863"><i class="fab fa-facebook"></i></a>
+      <a href="https://t.me/ZovaBloom"><i class="fab fa-telegram"></i></a>
+    </div>
+
+    <div class="contact-info">
+      للتواصل: 
+      <a href="tel:01201080328">01201080328</a> - 
+      <a href="tel:01093650189">01093650189</a>
+    </div>
+
+    <a href="https://wa.me/201093650189" class="whatsapp-btn">
+      <i class="fab fa-whatsapp"></i> تواصل معنا على واتساب
+    </a>
+  </div>
+
+  <div class="copyright">
+    © 2025 ZOVA BLOOM. جميع الحقوق محفوظة.
+  </div>
+
+  <script>
+    const targetTime = new Date().getTime() + (61 * 60 * 60 * 1000);
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const distance = targetTime - now;
+
+      if (distance <= 0) {
+        window.location.href = "https://zovabloomtest.runasp.net/";
+        return;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      document.getElementById("days").innerText = days;
+      document.getElementById("hours").innerText = hours;
+      document.getElementById("minutes").innerText = minutes;
+      document.getElementById("seconds").innerText = seconds;
+    }
+
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+  </script>
+
+</body>
+</html>

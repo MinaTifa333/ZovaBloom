@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZOVA BLOOM - المنتجات</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+  />
+  <style>
+    body {
+      background: linear-gradient(135deg, #fdfdfc, #f8f6f2);
+      color: #5e5c5a;
+      font-family: "Cairo", sans-serif;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    /* ✅ Navbar */
+    .navbar {
+      background: #fff;
+      padding: 15px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    .navbar .logo {
+      display: flex;
+      align-items: center;
+      font-size: 22px;
+      font-weight: bold;
+      color: #b37b6e;
+    }
+    .navbar .logo img {
+      height: 40px;
+      margin-left: 10px;
+      transition: transform 0.3s ease;
+    }
+    .navbar .logo img:hover {
+      transform: rotate(-8deg) scale(1.1);
+    }
+    .navbar a {
+      text-decoration: none;
+      color: #5e5c5a;
+      font-weight: 600;
+      transition: 0.3s;
+      position: relative;
+    }
+    .navbar a:hover,
+    .navbar a.active {
+      color: #b37b6e;
+      transform: translateY(-2px);
+    }
+    .navbar a.active::after {
+      content: "";
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background-color: #b37b6e;
+      border-radius: 2px;
+    }
+
+    /* ✅ Mobile Menu */
+    .menu-toggle {
+      display: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: #5e5c5a;
+    }
+    .navbar-links {
+      display: flex;
+      gap: 25px;
+    }
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: block;
+      }
+      .navbar-links {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        height: 100%;
+        width: 250px;
+        background: #fff;
+        flex-direction: column;
+        padding: 60px 20px;
+        gap: 20px;
+        box-shadow: -2px 0 12px rgba(0,0,0,0.1);
+        transition: right 0.3s ease;
+        z-index: 999;
+      }
+      .navbar-links.show {
+        right: 0;
+      }
+    }
+
+    /* ✅ Header */
+    .header {
+      text-align: center;
+      padding: 50px 20px 30px;
+      animation: fadeInDown 1s ease;
+      background: linear-gradient(135deg, #fff8f6, #f3eae7);
+      border-bottom: 2px solid #f1e5e2;
+      border-radius: 0 0 30px 30px;
+    }
+    .header img {
+      max-width: 140px;
+      margin-bottom: 10px;
+      animation: pulse 2s infinite;
+    }
+    h1 {
+      color: #b37b6e;
+      font-size: 2.2rem;
+      letter-spacing: 1px;
+      margin: 0;
+    }
+    .header p {
+      color: #7d7a76;
+      font-size: 1rem;
+      margin-top: 8px;
+    }
+
+    /* ✅ Products */
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      padding: 40px;
+    }
+    .product-card {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(8px);
+      border-radius: 18px;
+      padding: 18px;
+      text-align: center;
+      box-shadow: 0 6px 25px rgba(0, 0, 0, 0.08);
+      transition: all 0.4s ease;
+      position: relative;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(40px);
+      cursor: default;
+    }
+    .product-card.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .product-card:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+      cursor: pointer;
+    }
+    .product-card img {
+      width: 100%;
+      border-radius: 14px;
+      margin-bottom: 12px;
+      transition: 0.4s;
+    }
+    .product-card:hover img {
+      transform: scale(1.08);
+    }
+    .product-name {
+      font-weight: bold;
+      color: #444;
+      margin-bottom: 6px;
+      font-size: 1.2rem;
+    }
+    .product-price {
+      color: #b37b6e;
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+    .product-note {
+      margin-top: 10px;
+      font-size: 0.95rem;
+      color: #7d7a76;
+      font-weight: 500;
+      line-height: 1.3;
+    }
+
+    /* ✅ Badge */
+    .badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: #b37b6e;
+      color: white;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: bold;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    /* ✅ Footer */
+    footer {
+      background: linear-gradient(135deg, #fff, #f7f3f1);
+      border-top: 1px solid #d8d5cf;
+      text-align: center;
+      padding: 25px;
+      margin-top: 40px;
+      font-size: 0.9rem;
+      color: #7d7a76;
+    }
+    footer .social a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #f3eae7;
+      color: #b37b6e;
+      font-size: 1.2rem;
+      margin: 0 5px;
+      transition: 0.3s;
+    }
+    footer .social a:hover {
+      background: #b37b6e;
+      color: #fff;
+    }
+
+    /* ✅ Animations */
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    @keyframes pulse {
+      0%,100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+  </style>
+</head>
+<body>
+  <!-- ✅ Navbar -->
+  <div class="navbar">
+    <div class="logo">
+      <img src="logo.png" alt="ZOVA BLOOM Logo" />
+      <span>ZOVA BLOOM</span>
+    </div>
+    <div class="menu-toggle" onclick="toggleMenu()">
+      <i class="fas fa-bars"></i>
+    </div>
+    <div class="navbar-links" id="navbar-links">
+      <a href="index.html">الرئيسية</a>
+      <a href="products.html" class="active">المنتجات</a>
+      <a href="about.html">عنّا</a>
+    </div>
+  </div>
+
+  <!-- ✅ Header -->
+  <div class="header">
+    <img src="logo.png" alt="ZOVA BLOOM Logo" />
+    <h1>🌸 قائمة منتجاتنا 🌸</h1>
+    <p>اختر من بين أجمل تشكيلات الورود والهدايا الخاصة بنا</p>
+  </div>
+
+  <!-- ✅ Products -->
+  <main>
+    <div class="products" id="product-list" role="main" aria-label="قائمة المنتجات"></div>
+  </main>
+
+  <!-- ✅ Footer -->
+  <footer>
+    <p>© 2025 ZOVA BLOOM. جميع الحقوق محفوظة.</p>
+    <div class="social">
+      <a href="https://www.instagram.com/zovabloom" aria-label="Instagram ZOVA BLOOM" target="_blank"><i class="fab fa-instagram"></i></a>
+      <a href="https://www.tiktok.com/@zovabloom" aria-label="TikTok ZOVA BLOOM" target="_blank"><i class="fab fa-tiktok"></i></a>
+      <a href="https://www.facebook.com/profile.php?id=61580225194863" aria-label="Facebook ZOVA BLOOM" target="_blank"><i class="fab fa-facebook"></i></a>
+      <a href="https://t.me/ZovaBloom" aria-label="Telegram ZOVA BLOOM" target="_blank"><i class="fab fa-telegram"></i></a>
+    </div>
+  </footer>
+
+  <script>
+    // ✅ Products Array
+    const products = [
+      { name: "مزهرية الصدى", image: "data/Products_img/1.jpg", badge: "جديد", note: "زهرية + مبخرة + كوستر بيضاوي" },
+      { name: "فازة الرماد الذهبي", image: "data/Products_img/2.jpg", badge: "جديد", note: "فازة بورق الدهب " },
+      { name: "الجمال الخام", image: "data/Products_img/3.jpg", badge: "جديد", note: "سكرية بورق الدهب " },
+      { name: "هالة الأناقة", image: "data/Products_img/4.jpg", badge: "جديد", note: "زهرية + سكرية + كوستر بيضاوي" },
+      { name: "لمسة الخريف", image: "data/Products_img/5.jpg", badge: "جديد", note: "ريشة اكسسوارات" },
+      { name: "سحر الهدوء", image: "data/Products_img/6.jpg", badge: "جديد", note: "كوستر بيضاوي + فازة + رجل مفكر" },
+      
+       { name: "نبض الحب", image: "data/Products_img/7.jpg", badge: "جديد", note: "زهرية + مبخرة + كوستر بيضاوي" },
+      { name: "توهج الرماد", image: "data/Products_img/8.jpg", badge: "جديد", note: "مزهرية ومبخرة ديكور بالرقائق اللامعة" },
+      { name: "توهج الغروب", image: "data/Products_img/9.jpg", badge: "جديد", note: "زهرية + سكرية + كوستر بيضاوي" },
+      { name: "تدرج الأنوثة", image: "data/Products_img/10.jpg", badge: "جديد", note: "زهرية + مبخرة + كوستر بيضاوي" },
+      { name: "توزيعات - سكرية", image: "data/Products_img/11.jpg", badge: "جديد", note: "الالوان و التصميم حسب الاتفاق" },
+
+      
+      
+      
+      
+      // { name: "بوكيه مميز", price: "200 جنيه", image: "data/1.png", badge: "خصم", note: "بدلا من 400 جنيه " },
+      // { name: "بوكس ورد فاخر", price: "350 جنيه", image: "data/1.png", note: "الأكثر طلباً" },
+    ];
+
+    const productList = document.getElementById("product-list");
+    products.forEach((p) => {
+      const card = document.createElement("div");
+      card.className = "product-card";
+      card.innerHTML = `
+        ${p.badge ? `<span class="badge">${p.badge}</span>` : ""}
+        <img src="${p.image}" alt="${p.name}" loading="lazy" />
+        <div class="product-name">${p.name}</div>
+        <div class="product-note">${p.note || ""}</div>
+      `;
+      productList.appendChild(card);
+    });
+
+    // ✅ Intersection Observer للظهور التدريجي
+    const observer = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          entry.target.classList.add("show");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.2 });
+    document.querySelectorAll(".product-card").forEach(card => observer.observe(card));
+
+    // ✅ Navbar Toggle
+    function toggleMenu(){
+      document.getElementById("navbar-links").classList.toggle("show");
+    }
+    document.querySelectorAll("#navbar-links a").forEach(link=>{
+      link.addEventListener("click",()=>{ document.getElementById("navbar-links").classList.remove("show"); });
+    });
+    document.addEventListener("click",(e)=>{
+      const menu = document.getElementById("navbar-links");
+      const toggle = document.querySelector(".menu-toggle");
+      if(!menu.contains(e.target) && !toggle.contains(e.target)){
+        menu.classList.remove("show");
+      }
+    });
+  </script>
+</body>
+</html>

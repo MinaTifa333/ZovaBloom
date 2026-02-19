@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZOVA BLOOM - عنّا</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Cairo', sans-serif;
+      background-color: #f8f6f2;
+      color: #5e5c5a;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    /* ✅ Navbar */
+    .navbar {
+      background: transparent;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+      transition: background 0.5s ease, box-shadow 0.5s ease;
+    }
+    .navbar.scrolled {
+      background: #ffffffee;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    .navbar .logo {
+      display: flex;
+      align-items: center;
+      font-size: 1.4rem;
+      font-weight: bold;
+      color: #b37b6e;
+    }
+    .navbar .logo img {
+      height: 45px;
+      margin-left: 10px;
+    }
+    .navbar-links {
+      display: flex;
+      align-items: center;
+      transition: all 0.5s ease;
+    }
+    .navbar a {
+      text-decoration: none;
+      color: #fff;
+      margin: 0 12px;
+      font-weight: 600;
+      transition: 0.3s;
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    .navbar.scrolled a {
+      color: #5e5c5a;
+    }
+    .navbar a:hover {
+      color: #b37b6e;
+    }
+    .navbar.scrolled .navbar-links a {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ✅ Mobile Menu */
+    .menu-toggle {
+      display: none;
+      font-size: 1.8rem;
+      cursor: pointer;
+      color: #fff;
+      transition: color 0.3s;
+    }
+    .navbar.scrolled .menu-toggle {
+      color: #5e5c5a;
+    }
+    @media (max-width: 768px) {
+      .navbar-links {
+        display: none;
+        flex-direction: column;
+        background: #fff;
+        position: absolute;
+        top: 70px;
+        right: 0;
+        width: 220px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        border-radius: 0 0 12px 12px;
+      }
+      .navbar-links a {
+        color: #5e5c5a !important;
+        padding: 14px;
+        width: 100%;
+        text-align: center;
+        border-bottom: 1px solid #eee;
+      }
+      .navbar-links a:last-child { border-bottom: none; }
+      .navbar-links.show {
+        display: flex;
+        animation: fadeIn 0.5s ease;
+      }
+      .menu-toggle { display: block; }
+    }
+
+    /* ✅ Hero */
+    .hero {
+      height: 60vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: #fff;
+      background: url('data/2.jpg') center/cover fixed no-repeat;
+      position: relative;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(179, 123, 110, 0.55);
+    }
+    .hero h1 {
+      position: relative;
+      z-index: 1;
+      font-size: 2.6rem;
+      animation: fadeInDown 1.5s ease;
+    }
+
+    /* ✅ About */
+    .about {
+      padding: 80px 20px;
+      text-align: center;
+      background: #fff;
+    }
+    .about h2 {
+      color: #b37b6e;
+      margin-bottom: 20px;
+      font-size: 2rem;
+    }
+    .about p {
+      max-width: 800px;
+      margin: auto;
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: #666;
+    }
+
+    /* ✅ Mission & Vision */
+    .mission-vision {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 25px;
+      margin-top: 50px;
+    }
+    .card {
+      background: #fdfcfa;
+      padding: 30px;
+      border-radius: 14px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+    }
+    .card i {
+      font-size: 2.2rem;
+      color: #b37b6e;
+      margin-bottom: 15px;
+    }
+    .card h3 {
+      color: #b37b6e;
+      margin-bottom: 12px;
+    }
+
+    /* ✅ Team */
+    .team {
+      padding: 70px 20px;
+      text-align: center;
+      background: #f8f6f2;
+    }
+    .team h2 {
+      color: #b37b6e;
+      margin-bottom: 40px;
+    }
+    .team-members {
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      flex-wrap: wrap;
+    }
+    .member {
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+      width: 250px;
+      transition: transform 0.3s ease;
+    }
+    .member:hover { transform: translateY(-8px); }
+    .member img {
+      width: 100%;
+      border-radius: 50%;
+      margin-bottom: 15px;
+    }
+    .member h4 {
+      margin: 8px 0;
+      color: #b37b6e;
+    }
+    .member p { color: #777; font-size: 0.95rem; }
+
+    /* ✅ Footer */
+    footer {
+      background: #ffffffdd;
+      border-top: 1px solid #d8d5cf;
+      text-align: center;
+      padding: 25px;
+      margin-top: 40px;
+      font-size: 0.9rem;
+      color: #7d7a76;
+    }
+    footer .social a {
+      margin: 0 8px;
+      text-decoration: none;
+      color: #b37b6e;
+      font-size: 1.2rem;
+      transition: 0.3s;
+    }
+    footer .social a:hover { color: #9a655c; }
+
+    /* ✅ Animations */
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @media (max-width: 768px) {
+      .mission-vision { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 1.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ✅ Navbar -->
+  <div class="navbar" id="navbar">
+    <div class="logo">
+      <img src="logo.png" alt="ZOVA BLOOM Logo">
+      <span>ZOVA BLOOM</span>
+    </div>
+    <div class="menu-toggle" onclick="toggleMenu()">
+      <i class="fas fa-bars"></i>
+    </div>
+    <div class="navbar-links" id="navbar-links">
+      <a href="index.html">الرئيسية</a>
+      <a href="products.html">المنتجات</a>
+      <a href="about.html">عنّا</a>
+    </div>
+  </div>
+
+  <!-- ✅ Hero -->
+  <section class="hero">
+    <h1>من نحن</h1>
+  </section>
+
+  <!-- ✅ About -->
+  <section class="about">
+    <h2>عن ZOVA BLOOM</h2>
+    <p>
+      نحن في <strong>ZOVA BLOOM</strong> نؤمن أن الجمال يكمن في التفاصيل. 
+      نصنع منتجاتنا بعناية فائقة تمزج بين صلابة الكونكريت ورقة الطبيعة، 
+      لنقدم لك لحظات مليئة بالإبداع والرقي.
+    </p>
+
+    <div class="mission-vision">
+      <div class="card">
+        <i class="fas fa-seedling"></i>
+        <h3>رسالتنا</h3>
+        <p>أن نكون الوجهة المفضلة لعشاق الهدايا المميزة والزهور الأنيقة.</p>
+      </div>
+      <div class="card">
+        <i class="fas fa-eye"></i>
+        <h3>رؤيتنا</h3>
+        <p>نطمح أن نصبح رمزًا للجمال والإبداع في كل مناسبة وحفل.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ✅ Team -->
+  <section class="team">
+    <h2>فريق العمل</h2>
+    <div class="team-members">
+      <div class="member">
+        <img src="data/mina.jpg" alt="عضو الفريق">
+        <h4>مينا وفيق</h4>
+      </div>
+      <div class="member">
+        <img src="data/memo.jpg" alt="عضو الفريق">
+        <h4>مريم مجدي</h4>
+      </div>
+    </div>
+  </section>
+
+  <!-- ✅ Footer -->
+  <footer>
+    <p>© 2025 ZOVA BLOOM. جميع الحقوق محفوظة.</p>
+    <div class="social">
+      <a href="https://www.instagram.com/zovabloom"><i class="fab fa-instagram"></i></a>
+      <a href="https://www.tiktok.com/@zovabloom"><i class="fab fa-tiktok"></i></a>
+      <a href="https://www.facebook.com/profile.php?id=61580225194863"><i class="fab fa-facebook"></i></a>
+      <a href="https://t.me/ZovaBloom"><i class="fab fa-telegram"></i></a>
+    </div>
+  </footer>
+
+  <script>
+    // تغيير شكل النافبار عند التمرير
+    window.addEventListener("scroll", function() {
+      const navbar = document.getElementById("navbar");
+      if (window.scrollY > 50) {
+        navbar.classList.add("scrolled");
+      } else {
+        navbar.classList.remove("scrolled");
+      }
+    });
+
+    // فتح/إغلاق قائمة الموبايل
+    function toggleMenu() {
+      document.getElementById("navbar-links").classList.toggle("show");
+    }
+  </script>
+
+</body>
+</html>

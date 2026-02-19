@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZOVA BLOOM - تحت الإنشاء</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(135deg, #f8f6f2, #fffdfa);
+      color: #5e5c5a;
+      font-family: 'Cairo', sans-serif;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      text-align: center;
+      padding: 15px;
+    }
+    .container {
+      background: #ffffffdd;
+      border: 1px solid #d8d5cf;
+      border-radius: 20px;
+      padding: 35px 25px;
+      width: 100%;
+      max-width: 500px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+      animation: fadeIn 1.2s ease-in-out;
+    }
+    .logo {
+      margin-bottom: 15px;
+    }
+    .logo img {
+      max-width: 65%;
+      height: auto;
+      filter: drop-shadow(0 3px 6px rgba(0,0,0,0.1));
+    }
+    .construction-text {
+      margin: 20px 0;
+      font-size: 1.7rem;
+      color: #b37b6e;
+      font-weight: 700;
+      animation: pulse 2s infinite;
+    }
+    .coming-soon {
+      font-size: 1.1rem;
+      margin-bottom: 20px;
+      color: #5e5c5a;
+    }
+    .social-icons {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin: 25px 0;
+      flex-wrap: wrap;
+    }
+    .social-icons a {
+      color: #fff;
+      background: #b37b6e;
+      width: 45px;
+      height: 45px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border-radius: 50%;
+      font-size: 1.4rem;
+      transition: all 0.3s ease;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    }
+    .social-icons a:hover {
+      background: #9a655c;
+      transform: translateY(-4px);
+    }
+    .contact-info {
+      font-size: 1rem;
+      color: #5e5c5a;
+      margin-top: 10px;
+      word-break: break-word;
+    }
+    .contact-info a {
+      color: #b37b6e;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .contact-info a:hover {
+      text-decoration: underline;
+    }
+    .copyright {
+      margin-top: 20px;
+      font-size: 0.85rem;
+      color: #7d7a76;
+    }
+
+    /* أنيميشن */
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(20px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    /* ✅ تحسين الموبايل */
+    @media (max-width: 480px) {
+      .construction-text {
+        font-size: 1.4rem;
+      }
+      .coming-soon {
+        font-size: 1rem;
+      }
+      .social-icons a {
+        width: 40px;
+        height: 40px;
+        font-size: 1.2rem;
+      }
+      .logo img {
+        max-width: 85%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="logo">
+      <img src="logo.png" alt="ZOVA BLOOM Logo">
+    </div>
+
+    <div class="construction-text">
+      <i class="fas fa-seedling"></i> الصفحة تحت الإنشاء <i class="fas fa-seedling"></i>
+    </div>
+
+    <div class="coming-soon">
+      نعمل على شيء جميل وساحر قريباً!
+    </div>
+
+    <div class="social-icons">
+      <a href="https://www.instagram.com/zovabloom?igsh=ZXkzazVxZmE0Zjdq"><i class="fab fa-instagram"></i></a>
+      <a href="https://www.tiktok.com/@zovabloom?_t=ZS-8zWo3vL3hto&_r=1"><i class="fab fa-tiktok"></i></a>
+      <a href="https://www.facebook.com/profile.php?id=61580225194863"><i class="fab fa-facebook"></i></a>
+      <a href="https://t.me/ZovaBloom"><i class="fab fa-telegram"></i></a>
+    </div>
+
+    <div class="contact-info">
+      للتواصل: 
+      <a href="tel:01201080328">01201080328</a> - 
+      <a href="tel:01093650189">01093650189</a>
+    </div>
+  </div>
+
+  <div class="copyright">
+    © 2025 ZOVA BLOOM. جميع الحقوق محفوظة.
+  </div>
+</body>
+</html>
